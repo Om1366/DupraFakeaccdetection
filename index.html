@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fake Account Detection</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="app.js"></script>
+  <style>
+  #userChart {
+    max-width: 400px;   /* shrink width */
+    max-height: 400px;  /* shrink height */
+    margin: 0 auto;     /* center horizontally */
+    display: block;
+  }
+</style>
+
+</head>
+<body class="bg-light">
+
+  <div class="container py-4">
+    <h1 class="text-center mb-4">🔎 Fake Account Detection System</h1>
+
+    <!-- Signup Section -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h4 class="card-title">Signup</h4>
+        <div class="row g-2">
+          <div class="col-md-5">
+            <input id="signupEmail" type="email" class="form-control" placeholder="Email">
+          </div>
+          <div class="col-md-5">
+            <input id="signupPassword" type="password" class="form-control" placeholder="Password">
+          </div>
+          <div class="col-md-2 d-grid">
+            <button id="signupBtn" class="btn btn-primary">Signup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ Login Section -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h4 class="card-title">Login</h4>
+        <div class="row g-2">
+          <div class="col-md-5">
+            <input id="loginEmail" type="email" class="form-control" placeholder="Email">
+          </div>
+          <div class="col-md-5">
+            <input id="loginPassword" type="password" class="form-control" placeholder="Password">
+          </div>
+          <div class="col-md-2 d-grid">
+            <button id="loginBtn" class="btn btn-success">Login</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add User Section -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h4 class="card-title">Add User Data</h4>
+        <div class="row g-2">
+          <div class="col-md-4">
+            <input id="name" class="form-control" placeholder="Name">
+          </div>
+          <div class="col-md-4">
+            <input id="device" class="form-control" placeholder="Device ID">
+          </div>
+          <div class="col-md-4 d-grid">
+            <button id="addUserBtn" class="btn btn-success">Add User</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h4 class="card-title">Dashboard</h4>
+        <div id="dashboard" class="fw-bold"></div>
+        <canvas id="userChart" width="400" height="200"></canvas> 
+      </div>
+    </div>
+
+    <!-- Suspicion Score Details -->
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h4 class="card-title">Suspicion Score Rules</h4>
+    <ul class="mb-0">
+      <li>+2 points for each duplicate email/device</li>
+      <li>+3 points for each report</li>
+      <li>+2 points if login count > 5</li>
+      <li><strong>Score ≥ 5 = Suspicious</strong></li>
+    </ul>
+  </div>
+</div>
+
+
+    <!-- Users Table -->
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title">All Users</h4>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Device ID</th>
+              <th>Status</th>
+              <th>Action</th>
+              <th>Report Count</th>
+              <th>Duplicates</th>
+              <th>Logins</th>
+              <th>Suspicion Score</th> 
+            </tr>
+          </thead>
+          <tbody id="userList"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
